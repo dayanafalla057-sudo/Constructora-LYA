@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG-SST & Ergonomía TI | Constructora LYA Digital S.A.S.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Barra Superior Institucional -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">LYA</div>
+        <div>
+          <h1>Constructora LYA Digital S.A.S.</h1>
+          <p>Sistema Integrado SG-SST & Ergonomía para Desarrollo de Software (GTC 45)</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="dot"></span> 85 Colaboradores · Riesgo V / I
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación Principal -->
+  <nav class="main-nav" aria-label="Módulos del sistema SST">
+    <div class="container nav-tabs">
+      <button class="tab-btn active" data-target="matriz">1. Matriz GTC 45</button>
+      <button class="tab-btn" data-target="pausas">2. Pausas Activas & 20-20-20</button>
+      <button class="tab-btn" data-target="galeria">3. Galería Antes/Después (20)</button>
+      <button class="tab-btn" data-target="glosario">4. Glosario SST (30)</button>
+      <button class="tab-btn" data-target="puesto-qa">5. Puesto Ideal & Checklist QA</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- =========================================================
+         MÓDULO 1: MATRIZ DE PELIGROS INTERACTIVA (GTC 45)
+         ========================================================= -->
+    <section id="matriz" class="module-section active">
+      <div class="section-header">
+        <div>
+          <h2>Matriz de Identificación de Peligros y Valoración de Riesgos (GTC 45)</h2>
+          <p>Filtra los riesgos operativos en frentes de obra y estaciones de desarrollo de software.</p>
+        </div>
+        <button id="btnToggleForm" class="btn btn-primary">+ Registrar Peligro</button>
+      </div>
+
+      <!-- Formulario colapsable para añadir registros -->
+      <form id="formNuevoPeligro" class="card form-grid hidden">
+        <h3>Nuevo Registro en Matriz IPER</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nuevoArea">Área / Proceso</label>
+            <select id="nuevoArea" required>
+              <option value="Desarrollo de Software">Desarrollo de Software (Oficina / Remoto)</option>
+              <option value="Cuarto de Servidores / Racks">Cuarto de Servidores / Racks</option>
+              <option value="Soporte Técnico en Obra">Soporte Técnico en Obra</option>
+              <option value="Frente de Obra Civil">Frente de Obra Civil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nuevoClasificacion">Clasificación GTC 45</label>
+            <select id="nuevoClasificacion" required>
+              <option value="Biomecánicos">Biomecánicos</option>
+              <option value="Físico">Físico</option>
+              <option value="Psicosocial">Psicosocial</option>
+              <option value="Condiciones de seguridad">Condiciones de seguridad</option>
+              <option value="Químico">Químico</option>
+              <option value="Biológico">Biológico</option>
+              <option value="Fenómenos naturales">Fenómenos naturales</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nuevoNivel">Nivel de Riesgo</label>
+            <select id="nuevoNivel" required>
+              <option value="Muy Alto">Muy Alto (No Aceptable)</option>
+              <option value="Alto">Alto (No Aceptable)</option>
+              <option value="Medio">Medio (Aceptable con control)</option>
+              <option value="Bajo">Bajo (Aceptable)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nuevoPeligro">Descripción del Peligro (Anexo A GTC 45)</label>
+            <input type="text" id="nuevoPeligro" placeholder="Ej: Postura prolongada / Cableado expuesto" required />
+          </div>
+          <div class="form-group">
+            <label for="nuevoControl">Jerarquía de Controles / Intervención</label>
+            <input type="text" id="nuevoControl" placeholder="Ej: Control de ingeniería + EPP" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar en Matriz</button>
+          <button type="button" id="btnCancelarForm" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+
+      <!-- Barra de Filtros Dinámicos -->
+      <div class="card filter-bar">
+        <div class="filter-group">
+          <label for="filtroArea">Filtrar por Área:</label>
+          <select id="filtroArea">
+            <option value="Todas">Todas las áreas</option>
+            <option value="Desarrollo de Software">Desarrollo de Software</option>
+            <option value="Cuarto de Servidores / Racks">Cuarto de Servidores / Racks</option>
+            <option value="Soporte Técnico en Obra">Soporte Técnico en Obra</option>
+            <option value="Frente de Obra Civil">Frente de Obra Civil</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filtroGTC">Clasificación GTC 45:</label>
+          <select id="filtroGTC">
+            <option value="Todas">Todas las clasificaciones</option>
+            <option value="Biomecánicos">Biomecánicos</option>
+            <option value="Físico">Físico</option>
+            <option value="Psicosocial">Psicosocial</option>
+            <option value="Condiciones de seguridad">Condiciones de seguridad</option>
+            <option value="Químico">Químico</option>
+            <option value="Biológico">Biológico</option>
+            <option value="Fenómenos naturales">Fenómenos naturales</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filtroNivel">Nivel de Riesgo:</label>
+          <select id="filtroNivel">
+            <option value="Todos">Todos los niveles</option>
+            <option value="Muy Alto">Muy Alto</option>
+            <option value="Alto">Alto</option>
+            <option value="Medio">Medio</option>
+            <option value="Bajo">Bajo</option>
+          </select>
+        </div>
+        <button id="btnResetFiltros" class="btn btn-secondary">Limpiar Filtros</button>
+      </div>
+
+      <!-- KPIs Resumen -->
+      <div class="kpi-grid" id="matrizKPIs"></div>
+
+      <!-- Tabla Dinámica -->
+      <div class="card table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Área / Proceso</th>
+              <th>Clasificación GTC 45</th>
+              <th>Peligro Específico (Anexo A)</th>
+              <th>Posibles Efectos</th>
+              <th>Nivel de Riesgo</th>
+              <th>Control Aplicado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaMatrizBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 2: PAUSAS ACTIVAS Y TEMPORIZADOR DE FATIGA 20-20-20
+         ========================================================= -->
+    <section id="pausas" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Módulo de Pausas Activas y Control de Fatiga Visual</h2>
+          <p>Prevención de síndrome del túnel carpiano, fatiga ocular y lumbalgias para desarrolladores.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Temporizador Regla 20-20-20 -->
+        <div class="card timer-card">
+          <span class="badge badge-info">Ergonomía Visual</span>
+          <h3>Temporizador Regla 20-20-20</h3>
+          <p class="muted">Cada <strong>20 minutos</strong> frente al código, mira un punto a <strong>20 pies (6 metros)</strong> durante <strong>20 segundos</strong>.</p>
+          
+          <div class="timer-display">
+            <span id="timerPhase">Enfoque en Pantalla</span>
+            <div id="timerClock" class="clock">20:00</div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btnStartTimer" class="btn btn-primary">Iniciar Jornada</button>
+            <button id="btnPauseTimer" class="btn btn-secondary">Pausar</button>
+            <button id="btnTestAlert" class="btn btn-outline">Simular Alerta (20s)</button>
+          </div>
+          <p id="timerLog" class="small-note">Estado: En espera de inicio.</p>
+        </div>
+
+        <!-- Rutinas Guiadas de Pausas Activas -->
+        <div class="card">
+          <span class="badge badge-success">Rutina Activa (5-10 min)</span>
+          <h3>Guía Interactiva de Ejercicios</h3>
+          <div class="routine-tabs">
+            <button class="routine-btn active" data-routine="manos">Manos y Muñecas</button>
+            <button class="routine-btn" data-routine="tronco">Tronco y Espalda</button>
+            <button class="routine-btn" data-routine="vista">Descanso Visual</button>
+          </div>
+          <div id="routineContent" class="routine-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 3: GALERÍA DE PELIGROS ANTES / DESPUÉS (20 FOTOS)
+         ========================================================= -->
+    <section id="galeria" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Galería Interactiva: Antes y Después (Actividad 6)</h2>
+          <p>20 hallazgos documentados en estaciones de desarrollo, cuarto de servidores y frentes de obra. Haz clic en cada tarjeta para alternar entre el peligro y el control.</p>
+        </div>
+        <div class="gallery-controls">
+          <button id="btnVerTodosAntes" class="btn btn-danger-outline">Ver Todos: ANTES (Peligro)</button>
+          <button id="btnVerTodosDespues" class="btn btn-success-outline">Ver Todos: DESPUÉS (Control)</button>
+        </div>
+      </div>
+
+      <div id="galeriaGrid" class="gallery-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 4: BUSCADOR EN VIVO DEL GLOSARIO SST (30 TÉRMINOS)
+         ========================================================= -->
+    <section id="glosario" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Glosario Técnico de SST y Gestión Ambiental (30 Términos)</h2>
+          <p>Búsqueda instantánea vinculada a los procesos de Constructora LYA Digital S.A.S.</p>
+        </div>
+      </div>
+
+      <div class="card search-box">
+        <input type="search" id="inputGlosario" placeholder="Buscar término, definición o ejemplo (ej: COPASST, RAEE, LOTO, Alturas, Ergonomía)..." />
+        <span id="contadorGlosario" class="search-count">Mostrando 30 de 30 términos</span>
+      </div>
+
+      <div id="glosarioGrid" class="glossary-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 5: PUESTO DE TRABAJO IDEAL & CHECKLIST QA
+         ========================================================= -->
+    <section id="puesto-qa" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Puesto de Trabajo Ideal y Auditoría QA Cognitiva / Ergonómica</h2>
+          <p>Estándares basados en ISO/IEC 25000, W3C WCAG y Resolución 2646 de 2008.</p>
+        </div>
+      </div>
+
+      <!-- Especificaciones del Puesto Ideal -->
+      <div class="specs-grid">
+        <div class="card spec-card">
+          <h4>1. Mobiliario Ergonómico</h4>
+          <ul>
+            <li><strong>Silla certificada:</strong> Soporte lumbar ajustable, apoyabrazos 3D y borde en cascada.</li>
+            <li><strong>Escritorio Sit-Stand:</strong> Altura regulable ($65\text{–}125\text{ cm}$), profundidad mínima $80\text{ cm}$.</li>
+            <li><strong>Reposapiés:</strong> Inclinación $5^\circ\text{–}15^\circ$ para rodillas a $90^\circ$.</li>
+          </ul>
+        </div>
+        <div class="card spec-card">
+          <h4>2. Iluminación y Confort Visual</h4>
+          <ul>
+            <li><strong>Iluminancia:</strong> $300\text{ a }500\text{ lux}$ con luz LED blanca neutra ($4000\text{ K}$).</li>
+            <li><strong>Antirreflejo:</strong> Ubicación perpendicular a ventanas y persianas regulables.</li>
+            <li><strong>Software:</strong> Filtro de luz azul / tema oscuro y regla 20-20-20.</li>
+          </ul>
+        </div>
+        <div class="card spec-card">
+          <h4>3. Periféricos y Pantalla</h4>
+          <ul>
+            <li><strong>Monitor:</strong> Borde superior a la altura de los ojos, distancia de $50\text{–}70\text{ cm}$.</li>
+            <li><strong>Teclado y Ratón:</strong> Perfil bajo alineado al torso; ratón vertical ergonómico.</li>
+            <li><strong>Soporte:</strong> Brazo articulado doble para liberar superficie útil.</li>
+          </ul>
+        </div>
+        <div class="card spec-card">
+          <h4>4. Cableado y Seguridad Eléctrica</h4>
+          <ul>
+            <li><strong>Canalización:</strong> Bandeja portacables bajo el escritorio (cero cables en piso).</li>
+            <li><strong>Protección:</strong> Regleta con supresor de picos y polo a tierra certificado.</li>
+            <li><strong>Prohibición:</strong> Sin conexiones en cascada ni sobrecarga térmica.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Checklist QA Interactivo -->
+      <div class="card qa-section">
+        <div class="qa-header">
+          <div>
+            <h3>Lista de Chequeo QA: Ergonomía Cognitiva y Puesto Seguro</h3>
+            <p class="muted">Marca los ítems verificados durante la auditoría del sprint o puesto remoto.</p>
+          </div>
+          <div class="qa-score-box">
+            <span>Cumplimiento QA:</span>
+            <strong id="qaScore">0%</strong>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div id="qaProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="qaChecklistContainer" class="qa-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Constructora LYA Digital S.A.S. · Programa ADSO (SENA) · Normatividad Colombiana GTC 45 / Res. 0312 de 2019 / Res. 2646 de 2008</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
